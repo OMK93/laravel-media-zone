@@ -1,0 +1,32 @@
+# Dependencies
+/vendor/
+/node_modules/
+
+# Lock files
+composer.lock
+package-lock.json
+yarn.lock
+
+# IDE Files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.phpunit.result.cache
+/coverage/
+phpunit.xml
+
+# Build artifacts
+/build/
+/dist/
+
+# Environment
+.env
+.env.backup
+
+# OS Files
+Thumbs.db

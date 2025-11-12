@@ -1,0 +1,88 @@
+<?php
+
+namespace App\MediaZone;
+
+use OKamal\LaravelMediaZone\Contracts\MediaZoneConfig;
+
+class {{ model }}MediaConfig implements MediaZoneConfig
+{
+    /**
+     * Get validation rules for a specific zone.
+     */
+    public function rules(string $zone): array
+    {
+        return match ($zone) {
+            'avatar' => [
+                'avatar' => [
+                    'required',
+                    'image',
+                    'max:2048', // 2MB
+                    'mimes:jpeg,png,jpg,webp',
+                    'dimensions:min_width=100,min_height=100',
+                ],
+            ],
+            'cover' => [
+                'cover' => [
+                    'required',
+                    'image',
+                    'max:5120', // 5MB
+                    'mimes:jpeg,png,jpg,webp',
+                ],
+            ],
+            'documents' => [
+                'documents' => [
+                    'required',
+                    'file',
+                    'max:10240', // 10MB
+                    'mimes:pdf,doc,docx,xls,xlsx',
+                ],
+            ],
+            default => [
+                $zone => [
+                    'required',
+                    'file',
+                    'max:10240',
+                ],
+            ],
+        };
+    }
+
+    /**
+     * Get custom validation messages for a specific zone.
+     */
+    public function messages(string $zone): array
+    {
+        return match ($zone) {
+            'avatar' => [
+                'avatar.required' => 'Please upload an avatar image.',
+                'avatar.image' => 'The avatar must be an image file.',
+                'avatar.max' => 'The avatar must not exceed 2MB.',
+                'avatar.dimensions' => 'The avatar must be at least 100x100 pixels.',
+            ],
+            'cover' => [
+                'cover.required' => 'Please upload a cover image.',
+                'cover.max' => 'The cover image must not exceed 5MB.',
+            ],
+            default => [],
+        };
+    }
+
+    /**
+     * Get all available zones for this model.
+     */
+    public function zones(): array
+    {
+        return ['avatar', 'cover', 'documents'];
+    }
+
+    /**
+     * Check if a zone allows multiple files.
+     */
+    public function isMultiple(string $zone): bool
+    {
+        return match ($zone) {
+            'documents', 'gallery' => true,
+            default => false,
+        };
+    }
+}

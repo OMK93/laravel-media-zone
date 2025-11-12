@@ -1,0 +1,66 @@
+{
+  "name": "okamal/laravel-media-zone",
+  "description": "Elegant polymorphic media uploads for Laravel with Inertia.js and zone-based organization",
+  "keywords": [
+    "laravel",
+    "laravel-10",
+    "laravel-11",
+    "laravel-12",
+    "inertia",
+    "inertiajs",
+    "media",
+    "upload",
+    "polymorphic",
+    "zones",
+    "vue3",
+    "bootstrap",
+    "file-upload"
+  ],
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Omar Kamal",
+      "email": "e.omarkamal@gmail.com"
+    }
+  ],
+  "homepage": "https://github.com/OMK93/laravel-media-zone",
+  "require": {
+    "php": "^8.1|^8.2|^8.3|^8.4",
+    "illuminate/support": "^10.0|^11.0|^12.0",
+    "illuminate/http": "^10.0|^11.0|^12.0",
+    "illuminate/database": "^10.0|^11.0|^12.0",
+    "illuminate/routing": "^10.0|^11.0|^12.0"
+  },
+  "require-dev": {
+    "orchestra/testbench": "^8.0|^9.0|^10.0",
+    "phpunit/phpunit": "^10.0|^11.0",
+    "laravel/pint": "^1.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "OKamal\\LaravelMediaZone\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "OKamal\\LaravelMediaZone\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "OKamal\\LaravelMediaZone\\LaravelMediaZoneServiceProvider"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "vendor/bin/phpunit",
+    "test-coverage": "vendor/bin/phpunit --coverage-html coverage",
+    "format": "vendor/bin/pint"
+  },
+  "config": {
+    "sort-packages": true
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}

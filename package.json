@@ -1,0 +1,35 @@
+{
+  "name": "laravel-media-zone",
+  "version": "1.0.0",
+  "description": "Vue 3 components for Laravel Media Zone",
+  "main": "resources/js/Components/MediaZoneUpload.vue",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OMK93/laravel-media-zone.git"
+  },
+  "keywords": [
+    "laravel",
+    "vue",
+    "vue3",
+    "inertia",
+    "media",
+    "upload",
+    "bootstrap"
+  ],
+  "author": "Omar Kamal <e.omarkamal@gmail.com>",
+  "license": "MIT",
+  "peerDependencies": {
+    "vue": "^3.3.0",
+    "@inertiajs/vue3": "^1.0.0 || ^2.0.0",
+    "axios": "^1.6.0",
+    "vue3-uuid": "^1.0.0",
+    "bootstrap": "^5.3.0"
+  },
+  "devDependencies": {
+    "vue": "^3.5.0",
+    "@inertiajs/vue3": "^2.0.0",
+    "axios": "^1.7.0",
+    "vue3-uuid": "^1.0.0",
+    "bootstrap": "^5.3.0"
+  }
+}
